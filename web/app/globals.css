@@ -1,11 +1,281 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./streaming.css";
+@import "./shell.css";
+@import "./settings.css";
+@import "./project.css";
+@import "./providers.css";
+@import "./transcript.css";
+@import "./media.css";
+@import "./reactions.css";
+@import "./mentions.css";
+@import "./select.css";
+@import "./algorithm.css";
+@import "./feed-activity.css";
+@import "./motion.css";
+@source "../../node_modules/streamdown/dist/*.js";
+@source "../../node_modules/@streamdown/code/dist/*.js";
 
-@theme {
-  --color-primary: var(--color-neutral-950);
-  --color-primary-foreground: white;
-  --color-secondary: var(--color-neutral-100);
-  --color-secondary-foreground: var(--color-neutral-900);
-  --color-accent: var(--color-neutral-100);
-  --color-accent-foreground: var(--color-neutral-950);
+@theme inline {
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--surface);
+  --color-secondary: var(--hover);
+  --color-secondary-foreground: var(--ink);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--ink);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-muted: var(--inset);
+  --color-muted-foreground: var(--soft);
+  --color-border: var(--line);
+  --color-card: var(--surface);
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-md: .5rem;
+  --text-sm: .8125rem;
+  --text-sm--line-height: 1.25rem;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#eeeae3, #1e2729);
+  --surface: light-dark(#fff, #273133);
+  --inset: light-dark(#f5f2ed, #222b2d);
+  --hover: light-dark(#e3dfd7, #303b3d);
+  --line: light-dark(#dbd5cc, #394548);
+  --ink: light-dark(#0b0b0b, #eeeae3);
+  --soft: light-dark(#4d4944, #b4bcbe);
+  --muted: light-dark(#6c6863, #959fa1);
+  --signal: #c8f000;
+  --lift:
+    0 0 0 1px light-dark(transparent, var(--line)),
+    0 1px 2px light-dark(rgb(11 11 11 / 7%), transparent),
+    0 18px 32px -22px light-dark(rgb(11 11 11 / 20%), transparent);
+  --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    14px/1.45 var(--font-host-grotesk),
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--ink);
+  overflow-wrap: anywhere;
+}
+::selection {
+  color: #0b0b0b;
+  background: var(--signal);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+button,
+select,
+summary,
+input[type="checkbox"],
+.check,
+.choices label {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  transition: border-color 150ms;
+}
+input:not([type="checkbox"]):hover,
+select:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+input[readonly] {
+  color: var(--muted);
+  background: var(--inset);
+}
+textarea {
+  resize: vertical;
+}
+::placeholder {
+  color: var(--muted);
+}
+label,
+legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+label:not(.check, .choices label) {
+  display: grid;
+  gap: 6px;
+}
+fieldset {
+  min-width: 0;
+}
+legend {
+  margin-bottom: 7px;
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+h2 svg {
+  width: 16px;
+  color: var(--soft);
+}
+h2 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+strong {
+  font-weight: 600;
+}
+small,
+time,
+.path {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+small {
+  display: block;
+}
+code,
+time,
+.path,
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 400;
+}
+.muted,
+.notice,
+[role="alert"] {
+  font-size: 13px;
+  color: var(--soft);
+}
+.notice {
+  color: var(--soft);
+  background: var(--inset);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+[role="alert"] {
+  color: light-dark(#a62626, #ffaba0);
+  margin-block: 12px;
+}
+.actions,
+.row,
+.handle-row,
+.check,
+.choices,
+.choices label,
+.path,
+article header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.actions {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+.row {
+  justify-content: space-between;
+}
+.fields {
+  display: grid;
+  gap: 16px;
+}
+.handle-row {
+  align-items: flex-end;
+  gap: 12px;
+}
+.handle-row label {
+  flex: 1;
+}
+.path {
+  gap: 6px;
+}
+.path svg,
+.avatar,
+.avatar > svg:not(.avatar-crown) {
+  flex-shrink: 0;
+}
+.avatar {
+  position: relative;
+  display: inline-flex;
+}
+.avatar-crown {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(11px, 44%, 16px);
+  height: clamp(11px, 44%, 16px);
+  color: light-dark(#c28200, #f5c451);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0 var(--surface));
+}
+.choices {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.check,
+.choices label {
+  gap: 7px;
+  font-weight: 450;
+}
+input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.empty {
+  display: block;
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .avatar > svg:not(.avatar-crown) {
+    filter: brightness(1.7) saturate(0.8);
+  }
 }

@@ -7,8 +7,7 @@ import { useCreateButton } from "./use-create-button.ts";
 const unitTestFilePattern =
   /(?:\.(?:test|spec|tests|specs|fixture|test-utils|test-helpers?|mocks?|stubs?)\.[cm]?[jt]sx?$)/u;
 
-const integrationOrE2ePattern =
-  /(?:\.(?:integration|e2e)\.test\.[cm]?[jt]sx?$)/u;
+const integrationTestPattern = /(?:\.integration\.test\.[cm]?[jt]sx?$)/u;
 
 const bannedTestDirNames = new Set(["test", "tests", "__tests__"]);
 
@@ -21,13 +20,13 @@ const noUnitTests = defineRule({
     schema: [],
     docs: {
       description:
-        "Ban unit tests and unit test frameworks. Verify behavior through integration and e2e suites under verify/.",
+        "Ban unit tests and unit test frameworks. Verify behavior through integration suites under verify/.",
     },
     messages: {
       testFile:
-        "Unit test file {{file}} is banned. Place integration or e2e suites under verify/ as *.integration.test.* or *.e2e.test.*.",
+        "Unit test file {{file}} is banned. Place integration suites under verify/ as *.integration.test.*.",
       testImport:
-        "Importing unit test runner '{{source}}' is banned. Do not introduce unit test frameworks; use integration and e2e suites under verify/.",
+        "Importing unit test runner '{{source}}' is banned. Do not introduce unit test frameworks; use integration suites under verify/.",
     },
   },
   create(context) {
@@ -37,15 +36,15 @@ const noUnitTests = defineRule({
     const topDir = parts[0];
     const file = basename(filename);
 
-    const isVerifyIntegrationOrE2e =
-      topDir === "verify" && integrationOrE2ePattern.test(file);
+    const isVerifyIntegration =
+      topDir === "verify" && integrationTestPattern.test(file);
 
     const inBannedTestDir = parts
       .slice(0, -1)
       .some((part) => bannedTestDirNames.has(part));
 
     const isBannedTestFile =
-      !isVerifyIntegrationOrE2e &&
+      !isVerifyIntegration &&
       (inBannedTestDir || unitTestFilePattern.test(file));
 
     return {
@@ -61,7 +60,7 @@ const noUnitTests = defineRule({
       ImportDeclaration(node) {
         if (
           unitTestImportPattern.test(node.source.value) &&
-          !(isVerifyIntegrationOrE2e && node.source.value === "bun:test")
+          !(isVerifyIntegration && node.source.value === "bun:test")
         ) {
           context.report({
             node: node.source,
@@ -161,8 +160,6 @@ const skippedWalkDirs = new Set([
   "dist",
   "cdk.out",
   "coverage",
-  "test-results",
-  "playwright-report",
 ]);
 
 function findGitRoot(startDir: string) {
@@ -311,15 +308,17 @@ const noWebTimers = defineRule({
   },
 });
 
-type BoundaryZone = "shared" | "web" | "convex" | "evals" | "infra" | "verify";
+type BoundaryZone =
+  "shared" | "web" | "convex" | "host" | "evals" | "infra" | "verify";
 
 const allowedDependencies: Record<BoundaryZone, ReadonlySet<BoundaryZone>> = {
   shared: new Set(["shared"]),
   web: new Set(["web", "shared", "convex"]),
   convex: new Set(["convex", "shared"]),
+  host: new Set(["host", "shared", "convex"]),
   evals: new Set(["evals", "shared", "convex"]),
   infra: new Set(["infra", "shared"]),
-  verify: new Set(["verify", "shared", "convex", "web"]),
+  verify: new Set(["verify", "shared", "convex", "web", "host"]),
 };
 
 const boundaryRemediation: Record<BoundaryZone, string> = {
@@ -328,6 +327,7 @@ const boundaryRemediation: Record<BoundaryZone, string> = {
   web: "web/ may only import shared/ contracts and convex/_generated/ API bindings. Call Convex queries, mutations, actions, or HTTP endpoints instead of importing infra/ or evals/.",
   convex:
     "convex/ runs in the Convex runtime and may only import shared/ pure contracts. Call external services via Convex actions or HTTP actions.",
+  host: "host/ runs on the server. Use shared/ contracts and convex/_generated/ API bindings.",
   evals:
     "evals/ may import shared/ and convex/_generated/ contracts, never web/ UI internals or infra/ CDK stacks.",
   infra:
@@ -350,6 +350,8 @@ function zoneForPath(root: string, filePath: string) {
       return "web" satisfies BoundaryZone;
     case "convex":
       return "convex" satisfies BoundaryZone;
+    case "host":
+      return "host" satisfies BoundaryZone;
     case "evals":
       return "evals" satisfies BoundaryZone;
     case "infra":
@@ -381,7 +383,7 @@ const enforceBoundaries = defineRule({
     schema: [],
     docs: {
       description:
-        "Enforce top-level runtime import boundaries across web, convex, shared, evals, infra, and verify.",
+        "Enforce top-level runtime import boundaries across web, convex, host, shared, evals, infra, and verify.",
     },
     messages: {
       forbiddenZone:

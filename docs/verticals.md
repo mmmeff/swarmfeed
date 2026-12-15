@@ -4,7 +4,7 @@ This document is the single source of truth for Swarmfeed's vertical slices, the
 
 ## What a vertical is
 
-A vertical is an end-to-end, verifiable capability spanning the repository's runtime zones (`shared/` contracts -> `convex/` schema, functions, workflows, webhooks -> `web/` Next.js UI -> `verify/` integration and E2E suites). No vertical ships as an isolated backend layer or UI stub without its contract and verification surface.
+A vertical is an end-to-end, verifiable capability spanning the repository's runtime zones (`shared/` contracts -> `convex/` schema, functions, workflows, webhooks -> `web/` Next.js UI -> `verify/` integration suites). No vertical ships as an isolated backend layer or UI stub without its contract and verification surface.
 
 ## Vertical rules
 
@@ -18,14 +18,15 @@ Follow this order before planning or editing code:
 
 ## Vertical registry
 
-| ID  | Slug      | Owns                                                                            | Primary surfaces                                                   | Depends on | Status      |
-| --- | --------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------- | ----------- |
-| 0.1 | app-shell | Document shell, public app identity, Convex connection and shared UI primitives | `shared/app.ts`, `convex/app.ts`, `web/app/`, `web/components/ui/` | None       | Implemented |
+| ID  | Slug      | Owns                                                                                                                                    | Primary surfaces                                                                                                                                                                                | Depends on | Status      |
+| --- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------- |
+| 0.1 | app-shell | Document shell, public app identity, Convex connection and shared UI primitives                                                         | `shared/app.ts`, `convex/app.ts`, `web/app/`, `web/components/ui/`                                                                                                                              | None       | Implemented |
+| 1.0 | swarm     | Project lifecycle, bot profiles, providers, harness defaults, skills, social feed, operator messages, background work and live activity | `shared/{swarm,settings,harness,providers,provider-commands,transcript,social,activity,algorithm,media}.ts`, `convex/`, `host/`, `web/{swarm,settings}/`, `web/app/settings/`, `verify/swarm.*` | 0.1        | Implemented |
 
 ## Shipping a vertical
 
 1. Name the user outcome and the observable result that proves it. Trace the path from the entry point to the data owner. Register the smallest slice that delivers that outcome.
 2. List direct upstream IDs. Follow their dependencies back to the roots. If the path returns to this slice, move the shared contract to its owner before writing code. Keep product behavior out of the shell.
 3. Define the contract once. Add schema, indexes, permissions and functions together. Connect the real route and handle loading, empty, denied and failure states where applicable. Keep unrelated schema and route changes separate.
-4. Exercise the public API against a real backend. Verify the user journey in a browser when the UI changes. Include a failing path and check the persisted result for writes. Name suites `verify/<slug>.integration.test.ts` and `verify/<slug>.e2e.test.ts`.
+4. Exercise the public API against a real backend. Include a failing path and check the persisted result for writes. Name suites `verify/<slug>.integration.test.ts`.
 5. In the same change, update the row when ownership, paths, dependencies or status change. Move from planned to in progress to implemented only as the work lands. Mark shipped after rollout. Include the checks and their results in the handoff.

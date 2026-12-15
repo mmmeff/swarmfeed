@@ -1,0 +1,249 @@
+:is(button, [data-slot="button"], .rail-row, .switcher-option),
+a.mention-pill,
+a.setting-line,
+.resource-line,
+.member,
+.presence,
+.member-actions,
+.crumbs a,
+.chat-footer .composer,
+.chat summary,
+.select-search,
+.dot,
+.cell {
+  transition-property:
+    background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease);
+}
+
+.member[data-status="Working"] .presence {
+  animation: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 25%, transparent);
+}
+
+a.mention-pill:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.resource-line:is(:hover, :focus-within) {
+  background-color: var(--inset);
+}
+
+.tool-record > summary:active {
+  background-color: var(--hover);
+}
+
+.reaction-popover,
+.mention-menu {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.switcher-menu {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+.spend-panel {
+  transform-origin: right bottom;
+  transform: translateY(6px) scale(0.98);
+  transition:
+    opacity 110ms ease-out,
+    transform 110ms var(--ease),
+    visibility 110ms;
+}
+
+.spend-readout[data-open="true"] .spend-panel {
+  transition-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, [data-slot="button"], .rail-row):active:not(
+      :disabled,
+      [aria-disabled="true"],
+      .reaction-pill,
+      .reaction-choice
+    ) {
+    transform: scale(0.97);
+    transition-duration: 110ms;
+  }
+
+  :is(
+      .view-as-picker,
+      .history-hit,
+      .person,
+      .select-trigger,
+      .project-switcher,
+      .rail-row,
+      .image-tile
+    ):active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(0.5px);
+  }
+
+  .chat summary .expand {
+    transition: transform 160ms var(--ease);
+  }
+
+  .interactions .like[aria-pressed="true"] > svg,
+  .reaction-pill[aria-pressed="true"] .reaction-emoji {
+    animation: reaction-pop 240ms cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  .reaction-pill,
+  .attachment-chip {
+    animation: pill-in 160ms var(--ease);
+  }
+
+  :is(
+    .reaction-popover,
+    .mention-menu,
+    .switcher-menu,
+    .select-popover
+  )[data-state="open"] {
+    --enter-transform: translateY(-4px) scale(0.97);
+    animation: surface-in 150ms var(--ease);
+  }
+
+  :is(
+    .reaction-popover,
+    .mention-menu,
+    .switcher-menu,
+    .select-popover
+  )[data-side="top"] {
+    --enter-transform: translateY(4px) scale(0.97);
+  }
+
+  .feed-dock .feed-agent:is(:hover, :focus-visible)::after,
+  .reaction-pill:not([data-reactors=""]):is(:hover, :focus-visible)::after {
+    --enter-transform: translateY(3px);
+    animation: surface-in 130ms var(--ease);
+  }
+
+  .return-live {
+    --enter-transform: translateY(6px);
+    animation: surface-in 180ms var(--ease);
+  }
+
+  :is(.image-lightbox, .project-options)[open] {
+    --enter-transform: translateY(5px) scale(0.98);
+    animation: surface-in 200ms var(--ease);
+  }
+
+  :is(.image-lightbox, .project-options)[open]::backdrop {
+    animation: backdrop-in 160ms ease-out;
+  }
+
+  .spend-readout[data-open="true"] .spend-bar > div {
+    transition: width 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes reaction-pop {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    42% {
+      transform: scale(1.26);
+    }
+    74% {
+      transform: scale(0.94);
+    }
+  }
+
+  @keyframes pill-in {
+    from {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+  }
+
+  @keyframes surface-in {
+    from {
+      opacity: 0;
+      transform: var(--enter-transform);
+    }
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-slot="button"] > svg,
+  a.setting-line > svg:last-child {
+    transition: transform 140ms var(--ease);
+  }
+
+  [data-slot="button"]:hover:not(:disabled, [aria-disabled="true"])
+    > .lucide-arrow-left {
+    transform: translateX(-1.5px);
+  }
+
+  [data-slot="button"]:hover:not(:disabled, [aria-disabled="true"])
+    > .lucide-arrow-right,
+  a.setting-line:hover > svg:last-child {
+    transform: translateX(1.5px);
+  }
+
+  [data-slot="button"]:hover:enabled > .lucide-arrow-up,
+  .composer button[type="submit"]:enabled:hover svg {
+    transform: translateY(-1.5px);
+  }
+
+  [data-slot="button"]:hover:enabled > .lucide-arrow-down {
+    transform: translateY(1.5px);
+  }
+
+  .reaction-popover .reaction-choice:hover:enabled:not(:active) {
+    transform: translateY(-2px) scale(1.18);
+  }
+
+  .feed-dock .feed-agent:hover:not(:active) {
+    transform: translateY(-2px) scale(1.08);
+  }
+
+  a.mention-pill:hover,
+  .return-live button:hover:not(:active) {
+    transform: translateY(-1px);
+  }
+
+  .image-tile img {
+    transition: transform 220ms var(--ease);
+  }
+
+  .image-tile:hover img {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spend-panel {
+    transform: none;
+    transition-property: opacity, visibility;
+  }
+
+  :is(button, [data-slot="button"], .rail-row, .switcher-option),
+  a.mention-pill,
+  .chat summary {
+    transition-property:
+      background-color, border-color, color, box-shadow, opacity;
+  }
+
+  :is(
+    .reaction-popover,
+    .mention-menu,
+    .switcher-menu,
+    .select-popover
+  )[data-state="open"],
+  :is(.image-lightbox, .project-options)[open],
+  :is(.image-lightbox, .project-options)[open]::backdrop,
+  .return-live,
+  .attachment-chip {
+    transition: opacity 110ms ease-out;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Swarmfeed
 
-Single-package TypeScript repo (`bun`): Next.js (`web/`), Convex (`convex/`), pure contracts (`shared/`), integration/E2E verification (`verify/`). Read `docs/verticals.md` before adding or changing features, schemas, routes, or infra to locate the owning vertical and verify dependency order. Read `docs/architecture.md` when touching Convex runtime, HTTP ingress, local/self-hosted env config or deployment topology.
+Single-package TypeScript repo (`bun`): Next.js (`web/`), Convex (`convex/`), pure contracts (`shared/`), integration verification (`verify/`). Read `docs/verticals.md` before adding or changing features, schemas, routes, or infra to locate the owning vertical and verify dependency order. Read `docs/architecture.md` when touching Convex runtime, HTTP ingress, local/self-hosted env config or deployment topology.
 
 ## Gate
 
@@ -18,7 +18,7 @@ bun fmt --check && bun run typegen && bun lint && bun run typecheck && bun run b
 | Consistent create actions    | Render every "New …" action with `CreateButton` (`web/components/ui/create-button.tsx`) instead of a `<Button>` wrapping a `Plus` icon.                                 | `project/use-create-button`                     |
 | No React effects             | Derive during render, subscribe with Convex queries, run side effects in event handlers.                                                                                | `project/no-use-effect`                         |
 | No web timers                | Model UI transitions explicitly or drive them from Convex reactive state.                                                                                               | `project/no-web-timers`                         |
-| No unit tests                | Verify with integration and E2E suites in `verify/*.{integration,e2e}.test.*`.                                                                                          | `project/no-unit-tests`                         |
+| No unit tests                | Verify with integration suites in `verify/*.integration.test.*`.                                                                                                        | `project/no-unit-tests`                         |
 | No unsolicited Markdown      | Encode constraints in types, lint rules, or code. Keep Markdown to the paths in `allowedMarkdownRoots` in `lint/plugin.ts`, including Next's generated `web/AGENTS.md`. | `project/no-unsolicited-markdown`               |
 | No prose comments            | Express intent in code and rationale in PRs (directives, `// WARNING:`, and public TSDoc only).                                                                         | `landmines/no-comments`                         |
 | Honest checks & repo hygiene | Use real implementations, real signals, explicit exports, and standard `package.json` scripts; no mocks, sleeps, retries, silent catches, or `scripts/` dirs.           | `@interfere/landmines`                          |
@@ -29,7 +29,7 @@ bun fmt --check && bun run typegen && bun lint && bun run typecheck && bun run b
 
 1. Work by vertical (`docs/verticals.md`). Treat `docs/verticals.md` as the single source of truth for vertical ownership and dependency order. Reuse an existing vertical's contracts and APIs first, extend the owning vertical across `shared/`, `convex/`, `web/`, and `verify/` when new behavior belongs to its domain, and create a new vertical only when no existing vertical fits without blurring ownership or inverting dependencies (registering it in `docs/verticals.md` in the same change). Depend only on upstream verticals in the DAG, never downstream ones.
 2. Climb the correction ladder. Fix recurring mistakes at the highest layer that holds: architecture/types -> a `lint/plugin.ts` rule whose message names the replacement -> verification -> `AGENTS.md` last. Delete a prose rule once structure enforces it.
-3. Verify with integration tests first, then E2E in `verify/`. Prove every new lint rule or check fails on a real broken case before trusting it.
+3. Verify with integration tests in `verify/`. Prove every new lint rule or check fails on a real broken case before trusting it.
 
 ## Kokonut UI
 

@@ -13,12 +13,10 @@ export const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground hover:bg-primary/85 active:bg-primary/70",
         outline:
-          "text-neutral-950 shadow-[inset_0_0_0_1px_var(--color-neutral-300)] hover:bg-accent active:bg-neutral-200",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-neutral-200",
-        ghost:
-          "text-neutral-700 hover:bg-accent hover:text-accent-foreground active:bg-neutral-200",
-        link: "text-neutral-700 underline decoration-neutral-400 hover:text-neutral-950 hover:decoration-neutral-950",
+          "text-ink shadow-[inset_0_0_0_1px_var(--line)] hover:bg-accent active:bg-line",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-line",
+        ghost: "text-soft hover:bg-accent hover:text-ink active:bg-line",
+        link: "text-soft underline decoration-line hover:text-ink hover:decoration-ink",
       },
       size: {
         default: "h-7 px-3 pointer-coarse:h-10",

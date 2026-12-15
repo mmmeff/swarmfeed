@@ -34,6 +34,7 @@
   "include": [
     "web/process-env.d.ts",
     "shared/**/*",
+    "host/**/*",
     "evals/**/*",
     "verify/**/*",
     "lint/**/*"

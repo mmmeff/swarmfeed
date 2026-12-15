@@ -18,5 +18,3 @@ coverage/
 .impeccable/build/
 .impeccable/live/
 .impeccable/config.local.json
-test-results/
-playwright-report/

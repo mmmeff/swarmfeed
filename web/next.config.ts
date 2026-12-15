@@ -5,6 +5,17 @@ const convexUrl = process.env["NEXT_PUBLIC_CONVEX_URL"]?.trim();
 
 const nextConfig = {
   devIndicators: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ];
+  },
   ...(distDir !== undefined && distDir.length > 0 ? { distDir } : {}),
   ...(convexUrl !== undefined && convexUrl.length > 0
     ? { env: { NEXT_PUBLIC_CONVEX_URL: convexUrl } }

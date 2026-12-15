@@ -1,0 +1,57 @@
+@import "streamdown/styles.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sd-ink {
+    from {
+      opacity: var(--ink-start, 0);
+      filter: blur(var(--ink-blur, 2.5px));
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+  @keyframes sd-code {
+    from {
+      opacity: 0.35;
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+  .stream-markdown [data-sd-animate] {
+    animation-delay: min(var(--sd-delay, 0ms), 560ms);
+    animation-fill-mode: backwards;
+  }
+  .stream-markdown [data-sd-animate]:has(pre) {
+    animation-name: sd-code;
+    animation-delay: min(var(--sd-delay, 0ms), 400ms);
+  }
+  .stream-markdown [data-sd-animate-marker]::marker {
+    animation-delay: min(var(--sd-marker-delay, 0ms), 560ms);
+  }
+  .text-chunk,
+  .stream-markdown.incoming pre code > span,
+  .post-slot[data-new="true"] .post-diagram li {
+    animation: sd-ink 230ms var(--ease) backwards;
+  }
+  :is(.chat-status, .bot-text) .text-chunk {
+    --ink-start: 0.5;
+    --ink-blur: 0.75px;
+    animation-duration: 150ms;
+  }
+  .stream-markdown.incoming pre code > span {
+    animation-delay: min(calc((sibling-index() - 1) * 34ms), 210ms);
+  }
+  .post-slot[data-new="true"] .post-diagram li {
+    animation-delay: calc(42ms + sibling-index() * 58ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stream-markdown [data-sd-animate],
+  .stream-markdown [data-sd-animate-marker]::marker {
+    animation: none;
+  }
+}

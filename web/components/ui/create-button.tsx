@@ -13,7 +13,11 @@ interface CreateButtonBaseProps {
 
 export type CreateButtonProps = CreateButtonBaseProps &
   (
-    | { readonly href: Route | UrlObject; readonly onClick?: never }
+    | {
+        readonly href: Route | UrlObject;
+        readonly onClick?: never;
+        readonly onNavigate?: () => void;
+      }
     | {
         readonly href?: never;
         readonly onClick: () => void;
@@ -31,7 +35,11 @@ export function CreateButton(props: CreateButtonProps) {
   if (props.href !== undefined) {
     return (
       <Button asChild className="gap-1.5" size={props.size ?? "default"}>
-        <Link data-testid={props["data-testid"]} href={props.href}>
+        <Link
+          data-testid={props["data-testid"]}
+          href={props.href}
+          {...(props.onNavigate ? { onNavigate: props.onNavigate } : {})}
+        >
           {content}
         </Link>
       </Button>
