@@ -1,0 +1,155 @@
+{
+  "extends": [
+    "./node_modules/@interfere/landmines/configs/recommended.json",
+    "./node_modules/@interfere/landmines/configs/restriction.json",
+    "./node_modules/@interfere/landmines/configs/pedantic.json",
+    "./node_modules/@interfere/landmines/configs/style.json"
+  ],
+  "ignorePatterns": [
+    "dist/**",
+    "**/.next/**",
+    "**/.next-verify-*/**",
+    "**/.convex/**",
+    "**/next-env.d.ts",
+    "cdk.out/**",
+    "convex/_generated/**",
+    ".agents/**",
+    ".impeccable/**"
+  ],
+  "jsPlugins": [
+    {
+      "name": "project",
+      "specifier": "./lint/plugin.ts"
+    }
+  ],
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "import",
+    "node",
+    "promise",
+    "oxc",
+    "react",
+    "nextjs",
+    "jsx-a11y"
+  ],
+  "env": {
+    "builtin": true,
+    "node": true
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "error",
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "rules": {
+    "eqeqeq": "error",
+    "project/enforce-boundaries": "error",
+    "project/no-unit-tests": "error",
+    "project/no-unsolicited-markdown": "error",
+    "project/no-use-effect": "error",
+    "project/no-web-timers": "error",
+    "project/use-create-button": "error",
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+    "import/no-cycle": "error",
+    "import/no-self-import": "error",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "landmines/declared-test-inputs": "off",
+    "no-console": "error",
+    "no-eval": "error",
+    "no-promise-executor-return": "error",
+    "no-underscore-dangle": [
+      "error",
+      {
+        "allow": ["_creationTime", "_id"]
+      }
+    ],
+    "node/no-process-env": [
+      "error",
+      {
+        "allowedVariables": ["NODE_ENV"]
+      }
+    ],
+    "oxc/no-accumulating-spread": "error",
+    "react/react-in-jsx-scope": "off",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-expect-error": "allow-with-description"
+      }
+    ],
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "disallowTypeAnnotations": false
+      }
+    ],
+    "typescript/no-confusing-non-null-assertion": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unnecessary-condition": [
+      "error",
+      {
+        "allowConstantLoopConditions": "only-allowed-literals",
+        "checkTypePredicates": false
+      }
+    ],
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-type-assertion": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
+    ],
+    "typescript/unbound-method": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/env.ts",
+        "**/*.config.{ts,mts,mjs,js}",
+        "infra/**/*.ts",
+        "verify/**/*.ts"
+      ],
+      "rules": {
+        "node/no-process-env": "off"
+      }
+    },
+    {
+      "files": ["infra/**/*.ts"],
+      "rules": {
+        "no-new": "off"
+      }
+    },
+    {
+      "files": ["evals/**/*.ts", "verify/**/*.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}

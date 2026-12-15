@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-primary: var(--color-neutral-950);
+  --color-primary-foreground: white;
+  --color-secondary: var(--color-neutral-100);
+  --color-secondary-foreground: var(--color-neutral-900);
+  --color-accent: var(--color-neutral-100);
+  --color-accent-foreground: var(--color-neutral-950);
+}

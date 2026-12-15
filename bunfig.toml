@@ -1,0 +1,22 @@
+[install]
+linker = "isolated"
+exact = true
+
+[fmt]
+printWidth = 80
+arrowParens = "always"
+ignorePatterns = [
+  "dist/**",
+  "**/.next/**",
+  "**/.next-verify-*/**",
+  "**/.convex/**",
+  "cdk.out/**",
+  "convex/_generated/**",
+  ".agents/**",
+  ".impeccable/mocks/**",
+  ".impeccable/questions/**",
+  ".impeccable/review/**",
+  ".impeccable/build/**",
+  ".impeccable/live/**",
+  "bun.lock",
+]

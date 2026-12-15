@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+set -eu
+
+bun lint --no-script --staged --fix --deny-warnings
+bun fmt --staged
+bun lint
+bun fmt --check
